@@ -3,8 +3,8 @@ import { motion } from "framer-motion";
 import { FileText, Download } from "lucide-react";
 
 const forms = [
-  { name: "HTIN Application Form", description: "Application form for Health Training Institution Number" },
-  { name: "Semester Assessment Form", description: "Form for semester-based assessment registration" },
+  { name: "HTIN Application Form", description: "Application form for Health Training Institution Number", href: "https://uhpab.go.ug/wp-content/uploads/2025/10/HTIN-APPLICATION-FORM.pdf" },
+  { name: "Semester Assessment Form", description: "Form for semester-based assessment registration", href: "https://uhpab.go.ug/wp-content/uploads/2025/10/SEMESTER-ASSESSMENT-FORM.pdf" },
 ];
 
 const Forms = () => (
@@ -27,7 +27,9 @@ const Forms = () => (
               <p className="text-sm text-muted-foreground">{form.description}</p>
             </div>
             <a
-              href="#"
+              href={form.href}
+              target="_blank"
+              rel="noopener noreferrer"
               className="flex-shrink-0 inline-flex items-center gap-2 rounded-lg bg-primary px-4 py-2.5 text-sm font-semibold text-primary-foreground hover:bg-primary/90 transition-colors"
             >
               <Download className="h-4 w-4" />
