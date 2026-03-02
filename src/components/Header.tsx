@@ -9,7 +9,7 @@ const navItems = [
   { label: "ABOUT US", href: "/about", children: [
     { label: "Who We Are", href: "/about" },
     { label: "Management", href: "/management" },
-    { label: "Our Mandate", href: "/mandate" },
+    
   ]},
   { label: "EXAMINATIONS", href: "/examinations", children: [
     { label: "Time Tables", href: "/timetables" },
