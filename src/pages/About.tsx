@@ -87,7 +87,10 @@ const About = () => {
         <div className="container relative">
           <motion.div variants={fadeUp} initial="hidden" whileInView="visible" viewport={{ once: true }} className="text-center mb-12">
             <h2 className="text-2xl md:text-3xl font-heading font-bold text-heading mb-2">Our Direction</h2>
-            <div className="w-16 h-1 bg-accent mx-auto rounded-full mt-3" />
+            <div className="w-16 h-1 bg-accent mx-auto rounded-full mt-3 mb-4" />
+            <p className="text-muted-foreground leading-relaxed max-w-3xl mx-auto">
+              The Board's strategic direction for FY 2025/26 – 2029/30 focuses on consolidating the strengths of the Board, while taking into account the achievements of the merged Boards; addressing the challenges, identified weakness and likely risks, and leveraging the opportunities.
+            </p>
           </motion.div>
 
           <motion.div
@@ -133,20 +136,6 @@ const About = () => {
             </motion.div>
           </motion.div>
 
-          <motion.div
-            variants={fadeUp}
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: true }}
-            className="mt-10 max-w-4xl mx-auto"
-          >
-            <div className="rounded-2xl bg-card border border-border p-8 shadow-sm">
-              <h3 className="font-heading font-bold text-heading text-lg mb-3">Strategic Direction</h3>
-              <p className="text-muted-foreground leading-relaxed">
-                The Board's strategic direction for FY 2025/26 – 2029/30 focuses on consolidating the strengths of the Board, while taking into account the achievements of the merged Boards; addressing the challenges, identified weakness and likely risks, and leveraging the opportunities.
-              </p>
-            </div>
-          </motion.div>
         </div>
       </section>
 
