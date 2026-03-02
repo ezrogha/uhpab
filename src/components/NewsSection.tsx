@@ -1,20 +1,26 @@
 import { motion } from "framer-motion";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, Calendar } from "lucide-react";
+import { Badge } from "@/components/ui/badge";
 
-const newsItems = [
+type NewsType = "Circular" | "Update" | "Announcement";
+
+const newsItems: { title: string; date: string; type: NewsType; excerpt: string }[] = [
   {
     title: "Circular No.5: Updates and Guidelines from UHPAB",
-    date: "2025",
+    date: "15 Jan 2025",
+    type: "Circular",
     excerpt: "Download the latest circular with updated guidelines for assessment centres and trainees.",
   },
   {
     title: "UHPAB December 2025 Semester Assessment Timetable",
-    date: "2025",
+    date: "3 Dec 2025",
+    type: "Update",
     excerpt: "The adjusted timetable for December 2025 semester assessments is now available.",
   },
   {
     title: "UHPAB June 2025 Semester Assessment Timetable",
-    date: "2025",
+    date: "10 Jun 2025",
+    type: "Announcement",
     excerpt: "View the complete timetable for June 2025 semester examinations.",
   },
 ];
@@ -45,8 +51,15 @@ const NewsSection = () => {
             >
               <div className="h-2 bg-primary" />
               <div className="p-6">
-                <span className="text-xs font-semibold text-accent uppercase tracking-wider">{news.date}</span>
-                <h3 className="mt-2 font-heading font-bold text-foreground text-lg leading-snug line-clamp-2">
+                <div className="flex items-center justify-between mb-3">
+                  <Badge variant={news.type === "Circular" ? "default" : news.type === "Update" ? "secondary" : "outline"}>
+                    {news.type}
+                  </Badge>
+                  <span className="inline-flex items-center gap-1 text-xs text-muted-foreground">
+                    <Calendar className="h-3 w-3" /> {news.date}
+                  </span>
+                </div>
+                <h3 className="font-heading font-bold text-foreground text-lg leading-snug line-clamp-2">
                   {news.title}
                 </h3>
                 <p className="mt-3 text-sm text-muted-foreground line-clamp-3">{news.excerpt}</p>
