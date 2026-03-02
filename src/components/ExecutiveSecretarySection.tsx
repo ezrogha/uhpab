@@ -94,8 +94,8 @@ const ExecutiveSecretarySection = () => {
                 </p>
                 <p>
                   As Executive Secretary, I reaffirm our commitment to uphold the highest standards of
-                  professionalism, integrity, and service delivery. We invite all stakeholders—institutions,
-                  trainees, regulators, and partners—to join us in building a robust, responsive, and
+                  professionalism, integrity, and service delivery. We invite all stakeholders, institutions,
+                  trainees, regulators, and partners, to join us in building a robust, responsive, and
                   future-ready health assessment system.
                 </p>
                 <p className="font-semibold text-foreground">Thank you for visiting UHPAB.</p>

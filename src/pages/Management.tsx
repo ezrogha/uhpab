@@ -14,8 +14,8 @@ const boardMembers = [
 
 const topManagement = [
   { name: "Helen Mukakarisa Kataratambi (Mrs.)", role: "Executive Secretary", image: "https://res.cloudinary.com/dtk0zusjw/image/upload/v1772480353/uhpab/image9_gpdy9c.jpg" },
-  { name: "Juliet Nassiwa Twesigye (Mrs.)", role: "Deputy Executive Secretary – Assessment", image: "https://res.cloudinary.com/dtk0zusjw/image/upload/v1772480352/uhpab/image8_wfgmbj.jpg" },
-  { name: "Mr. Joseph Agondua", role: "Deputy Executive Secretary – Curricular", image: "https://res.cloudinary.com/dtk0zusjw/image/upload/v1772480352/uhpab/image11_nftdpl.jpg" },
+  { name: "Juliet Nassiwa Twesigye (Mrs.)", role: "Deputy Executive Secretary - Assessment", image: "https://res.cloudinary.com/dtk0zusjw/image/upload/v1772480352/uhpab/image8_wfgmbj.jpg" },
+  { name: "Mr. Joseph Agondua", role: "Deputy Executive Secretary - Curricular", image: "https://res.cloudinary.com/dtk0zusjw/image/upload/v1772480352/uhpab/image11_nftdpl.jpg" },
   { name: "Mr. George Ndiwalana", role: "Senior Manager Finance and Administration", image: "https://res.cloudinary.com/dtk0zusjw/image/upload/v1772480352/uhpab/image10_x2hsbr.jpg" },
 ];
 

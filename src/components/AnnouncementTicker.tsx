@@ -2,9 +2,9 @@ import { motion } from "framer-motion";
 import { Megaphone } from "lucide-react";
 
 const announcements = [
-  "📋 March 2026 Semester Assessment Timetable now available — Download from the Timetables page",
-  "📝 HTIN Application Forms are open for submission — Visit the Forms page",
-  "📢 Circular No.5: Updates and Guidelines from UHPAB — Check Circulars",
+  "📋 March 2026 Semester Assessment Timetable now available - Download from the Timetables page",
+  "📝 HTIN Application Forms are open for submission - Visit the Forms page",
+  "📢 Circular No.5: Updates and Guidelines from UHPAB - Check Circulars",
   "🏥 Assessment Centre accreditation applications now being accepted",
 ];
 

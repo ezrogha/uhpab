@@ -57,10 +57,10 @@ const diplomaPrograms = [
 ];
 
 const assessmentFees = [
-  { category: "Nurses and Midwives – Certificate", fee: "UGX 200,000" },
-  { category: "Nurses and Midwives – Diploma", fee: "UGX 230,000" },
-  { category: "Allied Health – Certificate", fee: "UGX 200,000" },
-  { category: "Allied Health – Diploma", fee: "UGX 200,000" },
+  { category: "Nurses and Midwives - Certificate", fee: "UGX 200,000" },
+  { category: "Nurses and Midwives - Diploma", fee: "UGX 230,000" },
+  { category: "Allied Health - Certificate", fee: "UGX 200,000" },
+  { category: "Allied Health - Diploma", fee: "UGX 200,000" },
   { category: "Retakes per paper", fee: "UGX 50,000" },
   { category: "Late Registration Surcharge", fee: "50%" },
   { category: "Research guideline (Diploma)", fee: "UGX 15,000" },
@@ -92,7 +92,7 @@ const stats = [
   { icon: GraduationCap, label: "Certificate Programs", value: certificatePrograms.length.toString() },
   { icon: BookOpen, label: "Diploma Programs", value: diplomaPrograms.length.toString() },
   { icon: Stethoscope, label: "Health Disciplines", value: "15+" },
-  { icon: Clock, label: "Duration Range", value: "1–3 Yrs" },
+  { icon: Clock, label: "Duration Range", value: "1-3 Yrs" },
 ];
 
 const ProgramCard = ({ program, index }: { program: typeof certificatePrograms[0]; index: number }) => (
