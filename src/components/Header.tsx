@@ -74,10 +74,10 @@ const Header = () => {
                 Examinations
               </a>
               <a
-                href="/results"
+                href="/assessment-centres"
                 className="px-3 py-1.5 text-xs font-bold uppercase tracking-wider rounded-full bg-accent/10 text-accent hover:bg-accent hover:text-accent-foreground transition-colors duration-200"
               >
-                Results
+                Assessment Centres
               </a>
             </div>
 
