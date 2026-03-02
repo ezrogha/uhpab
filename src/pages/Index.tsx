@@ -4,6 +4,7 @@ import HeroCarousel from "@/components/HeroCarousel";
 import WelcomeSection from "@/components/WelcomeSection";
 import ExecutiveSecretarySection from "@/components/ExecutiveSecretarySection";
 import QuickLinksSection from "@/components/QuickLinksSection";
+import EventsGallerySection from "@/components/EventsGallerySection";
 import NewsSection from "@/components/NewsSection";
 import Footer from "@/components/Footer";
 
@@ -17,6 +18,7 @@ const Index = () => {
         <WelcomeSection />
         <ExecutiveSecretarySection />
         <QuickLinksSection />
+        <EventsGallerySection />
         <NewsSection />
       </main>
       <Footer />
