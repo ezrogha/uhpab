@@ -4,6 +4,9 @@ import HeroCarousel from "@/components/HeroCarousel";
 import WelcomeSection from "@/components/WelcomeSection";
 import ExecutiveSecretarySection from "@/components/ExecutiveSecretarySection";
 import QuickLinksSection from "@/components/QuickLinksSection";
+import CertificationSection from "@/components/CertificationSection";
+import UpcomingEventsSection from "@/components/UpcomingEventsSection";
+import GallerySection from "@/components/GallerySection";
 import NewsSection from "@/components/NewsSection";
 import Footer from "@/components/Footer";
 
@@ -17,6 +20,9 @@ const Index = () => {
         <WelcomeSection />
         <ExecutiveSecretarySection />
         <QuickLinksSection />
+        <CertificationSection />
+        <UpcomingEventsSection />
+        <GallerySection />
         <NewsSection />
       </main>
       <Footer />
