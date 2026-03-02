@@ -33,9 +33,9 @@ const quickLinks = [
   },
   {
     icon: FileText,
-    label: "Forms",
-    description: "Download official UHPAB application and assessment forms",
-    href: "/forms",
+    label: "Registration Form",
+    description: "Download and fill examination registration forms",
+    href: "/registration",
   },
   {
     icon: BookOpen,
