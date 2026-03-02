@@ -16,16 +16,18 @@ const WelcomeSection = () => {
           </h2>
           <div className="w-20 h-1 bg-accent mx-auto mb-8 rounded-full" />
           <p className="text-base md:text-lg text-muted-foreground leading-relaxed">
-            The TVET Act 2025, and the Gazette of Statutory Instrument No. 25 of 2025 established the 
-            Uganda Health Professions Assessment Board (UHPAB), which is responsible for the Assessment 
-            and Certification of health professionals under Technical and Vocational Education and Training. 
-            The ACT was assented to in February 2025, by H.E. the President of Uganda, Gen. Yoweri Kaguta 
-            Museveni.
+            Uganda Health Professions Assessment Board (UHPAB) was established by section 77 (2) (b) of the
+            Technical and Vocational Education and Training Act No. 3 of 2025. The Act was assented to by
+            His Excellency the President of the Republic of Uganda on 27th January, 2025, and commenced on
+            15th March, 2025.
           </p>
           <p className="mt-4 text-base md:text-lg text-muted-foreground leading-relaxed">
-            This implies that all Trainees undertaking Allied Health, Nursing and Midwifery programs at 
-            Diploma and Certificate level in Uganda shall be assessed by UHPAB.
+            UHPAB is mandated to assess and certify health professionals under TVET in Uganda — covering
+            all trainees undertaking Allied Health, Nursing and Midwifery programs at Diploma and Certificate level.
           </p>
+          <a href="/about" className="inline-flex items-center gap-2 mt-6 text-sm font-semibold text-primary hover:text-accent transition-colors">
+            Learn more about us →
+          </a>
         </motion.div>
       </div>
     </section>
