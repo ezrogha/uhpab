@@ -15,6 +15,7 @@ import Timetables from "./pages/Timetables";
 import Results from "./pages/Results";
 import Opportunities from "./pages/Opportunities";
 import Publications from "./pages/Publications";
+import ExaminedCourses from "./pages/ExaminedCourses";
 import NotFound from "./pages/NotFound";
 
 const queryClient = new QueryClient();
@@ -39,6 +40,7 @@ const App = () => (
           <Route path="/results" element={<Results />} />
           <Route path="/opportunities" element={<Opportunities />} />
           <Route path="/publications" element={<Publications />} />
+          <Route path="/examined-courses" element={<ExaminedCourses />} />
           {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
           <Route path="*" element={<NotFound />} />
         </Routes>
