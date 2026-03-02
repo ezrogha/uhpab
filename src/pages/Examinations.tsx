@@ -1,6 +1,6 @@
 import PageLayout from "@/components/PageLayout";
 import { motion } from "framer-motion";
-import { ClipboardList, Clock, FileText } from "lucide-react";
+import { ClipboardList, Clock, FileText, BookOpen } from "lucide-react";
 
 const Examinations = () => (
   <PageLayout title="Examinations" subtitle="Information about health professions examinations and assessments">
@@ -15,10 +15,11 @@ const Examinations = () => (
             This section will contain comprehensive information about UHPAB examinations including schedules, registration procedures, examination guidelines, and important announcements.
           </p>
         </motion.div>
-        <div className="grid sm:grid-cols-2 gap-6">
+        <div className="grid sm:grid-cols-3 gap-6">
           {[
             { icon: Clock, title: "Time Tables", desc: "View upcoming examination schedules and dates.", href: "/timetables" },
-            { icon: FileText, title: "Results", desc: "Access your examination results and transcripts.", href: "/results" },
+            { icon: BookOpen, title: "Examined Courses", desc: "Browse the list of examined diploma and certificate courses.", href: "/examined-courses" },
+            { icon: FileText, title: "Forms", desc: "Download official examination forms and documents.", href: "/forms" },
           ].map((item, i) => (
             <motion.a
               key={item.title}
