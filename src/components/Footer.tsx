@@ -1,0 +1,61 @@
+import { MapPin, Phone, Mail } from "lucide-react";
+
+const Footer = () => {
+  return (
+    <footer>
+      {/* Main Footer */}
+      <div className="bg-footer text-footer-foreground py-12">
+        <div className="container grid grid-cols-1 md:grid-cols-3 gap-10">
+          <div>
+            <h3 className="font-heading font-bold text-lg text-primary-foreground mb-4">Contact Us</h3>
+            <ul className="space-y-3 text-sm">
+              <li className="flex items-start gap-2">
+                <Mail className="h-4 w-4 mt-0.5 text-accent shrink-0" />
+                <a href="mailto:info@uhpab.go.ug" className="hover:text-accent transition-colors">info@uhpab.go.ug</a>
+              </li>
+              <li className="flex items-start gap-2">
+                <Phone className="h-4 w-4 mt-0.5 text-accent shrink-0" />
+                <a href="tel:+256393000638" className="hover:text-accent transition-colors">256-(0)393000638</a>
+              </li>
+              <li className="flex items-start gap-2">
+                <MapPin className="h-4 w-4 mt-0.5 text-accent shrink-0" />
+                <span>Plot 157 Ssebowa Road, Kiwatule,<br />Nakawa division,<br />P.O. Box 236 Ntinda, Kampala (Uganda).</span>
+              </li>
+            </ul>
+          </div>
+
+          <div>
+            <h3 className="font-heading font-bold text-lg text-primary-foreground mb-4">Quick Links</h3>
+            <ul className="space-y-2 text-sm">
+              {["About Us", "Examinations", "Assessment Centres", "Programs", "Registration", "Contact Us"].map((link) => (
+                <li key={link}>
+                  <a href="#" className="hover:text-accent transition-colors">{link}</a>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <div>
+            <h3 className="font-heading font-bold text-lg text-primary-foreground mb-4">E-Services</h3>
+            <ul className="space-y-2 text-sm">
+              {["Document Certification", "Document Verification", "Centre Validation", "Student Registration"].map((link) => (
+                <li key={link}>
+                  <a href="#" className="hover:text-accent transition-colors">{link}</a>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      {/* Copyright */}
+      <div className="bg-secondary py-4 text-center">
+        <p className="text-secondary-foreground text-sm">
+          2026 © Uganda Health Professions Assessment Board (UHPAB). All rights reserved.
+        </p>
+      </div>
+    </footer>
+  );
+};
+
+export default Footer;
