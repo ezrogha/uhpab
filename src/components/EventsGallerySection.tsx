@@ -1,5 +1,6 @@
-import { motion } from "framer-motion";
-import { Calendar, MapPin, ArrowRight, Clock } from "lucide-react";
+import { useState } from "react";
+import { motion, AnimatePresence } from "framer-motion";
+import { Calendar, MapPin, ArrowRight, Clock, X, ChevronLeft, ChevronRight } from "lucide-react";
 
 const events = [
   {
@@ -52,7 +53,15 @@ const item = {
 };
 
 const EventsGallerySection = () => {
+  const [selectedIndex, setSelectedIndex] = useState<number | null>(null);
+
+  const openImage = (index: number) => setSelectedIndex(index);
+  const closeModal = () => setSelectedIndex(null);
+  const goNext = () => setSelectedIndex((prev) => (prev !== null ? (prev + 1) % galleryImages.length : null));
+  const goPrev = () => setSelectedIndex((prev) => (prev !== null ? (prev - 1 + galleryImages.length) % galleryImages.length : null));
+
   return (
+    <>
     <section className="py-20 bg-muted relative overflow-hidden">
       <div className="absolute -top-24 -left-24 w-72 h-72 bg-accent/5 rounded-full blur-3xl pointer-events-none" />
       <div className="container relative">
@@ -131,7 +140,8 @@ const EventsGallerySection = () => {
                 <motion.div
                   key={img.alt}
                   variants={item}
-                  className={`group relative overflow-hidden rounded-xl ${i === 0 ? "col-span-2 h-52" : "h-40"}`}
+                  onClick={() => openImage(i)}
+                  className={`group relative overflow-hidden rounded-xl cursor-pointer ${i === 0 ? "col-span-2 h-52" : "h-40"}`}
                 >
                   <img
                     src={img.src}
@@ -149,6 +159,59 @@ const EventsGallerySection = () => {
         </div>
       </div>
     </section>
+
+    {/* Lightbox Modal */}
+    <AnimatePresence>
+      {selectedIndex !== null && (
+        <motion.div
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          exit={{ opacity: 0 }}
+          className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 backdrop-blur-sm"
+          onClick={closeModal}
+        >
+          <motion.div
+            initial={{ scale: 0.9, opacity: 0 }}
+            animate={{ scale: 1, opacity: 1 }}
+            exit={{ scale: 0.9, opacity: 0 }}
+            transition={{ type: "spring", damping: 25, stiffness: 300 }}
+            className="relative max-w-4xl w-full mx-4"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <img
+              src={galleryImages[selectedIndex].src}
+              alt={galleryImages[selectedIndex].alt}
+              className="w-full max-h-[80vh] object-contain rounded-xl"
+            />
+            <p className="text-white/80 text-sm text-center mt-3 font-medium">
+              {galleryImages[selectedIndex].alt}
+            </p>
+
+            <button
+              onClick={closeModal}
+              className="absolute -top-3 -right-3 h-9 w-9 rounded-full bg-card border border-border flex items-center justify-center text-foreground hover:bg-muted transition-colors shadow-lg"
+            >
+              <X className="h-4 w-4" />
+            </button>
+
+            <button
+              onClick={(e) => { e.stopPropagation(); goPrev(); }}
+              className="absolute left-2 top-1/2 -translate-y-1/2 h-10 w-10 rounded-full bg-card/80 border border-border flex items-center justify-center text-foreground hover:bg-card transition-colors shadow-lg"
+            >
+              <ChevronLeft className="h-5 w-5" />
+            </button>
+
+            <button
+              onClick={(e) => { e.stopPropagation(); goNext(); }}
+              className="absolute right-2 top-1/2 -translate-y-1/2 h-10 w-10 rounded-full bg-card/80 border border-border flex items-center justify-center text-foreground hover:bg-card transition-colors shadow-lg"
+            >
+              <ChevronRight className="h-5 w-5" />
+            </button>
+          </motion.div>
+        </motion.div>
+      )}
+    </AnimatePresence>
+    </>
   );
 };
 
