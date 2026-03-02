@@ -6,11 +6,13 @@ const services = [
     icon: FileCheck,
     label: "Document Certification",
     description: "Certify your academic documents with official UHPAB recognition",
+    href: "/guidelines#certification",
   },
   {
     icon: ShieldCheck,
     label: "Document Verification",
     description: "Verify the authenticity of health professional certificates",
+    href: "/guidelines#verification",
   },
   {
     icon: Building2,
@@ -90,7 +92,7 @@ const QuickLinksSection = () => {
           {services.map((service) => (
             <motion.a
               key={service.label}
-              href="#"
+              href={service.href || "#"}
               variants={item}
               className="group rounded-xl bg-card overflow-hidden shadow-sm border border-border transition-all duration-300 hover:shadow-lg hover:border-primary/30 hover:-translate-y-1 p-6"
             >
