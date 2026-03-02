@@ -10,6 +10,11 @@ import Programs from "./pages/Programs";
 import AssessmentCentres from "./pages/AssessmentCentres";
 import Contact from "./pages/Contact";
 import Guidelines from "./pages/Guidelines";
+import Examinations from "./pages/Examinations";
+import Timetables from "./pages/Timetables";
+import Results from "./pages/Results";
+import Opportunities from "./pages/Opportunities";
+import Publications from "./pages/Publications";
 import NotFound from "./pages/NotFound";
 
 const queryClient = new QueryClient();
@@ -29,6 +34,11 @@ const App = () => (
           <Route path="/assessment-centres" element={<AssessmentCentres />} />
           <Route path="/contact" element={<Contact />} />
           <Route path="/guidelines" element={<Guidelines />} />
+          <Route path="/examinations" element={<Examinations />} />
+          <Route path="/timetables" element={<Timetables />} />
+          <Route path="/results" element={<Results />} />
+          <Route path="/opportunities" element={<Opportunities />} />
+          <Route path="/publications" element={<Publications />} />
           {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
           <Route path="*" element={<NotFound />} />
         </Routes>
