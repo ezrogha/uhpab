@@ -46,7 +46,9 @@ const Footer = () => {
                 { label: "Programs & Fees", href: "/programs" },
                 { label: "Assessment Centres", href: "/assessment-centres" },
                 { label: "Management", href: "/management" },
+                { label: "Examinations", href: "/examinations" },
                 { label: "Guidelines", href: "/guidelines" },
+                { label: "Opportunities", href: "/opportunities" },
                 { label: "Contact Us", href: "/contact" },
               ].map((link) => (
                 <li key={link.label}>
@@ -59,9 +61,15 @@ const Footer = () => {
           <div>
             <h3 className="font-heading font-bold text-lg text-primary-foreground mb-4">Downloads</h3>
             <ul className="space-y-2 text-sm">
-              {["Timetables", "Assessment Fees", "Registration Form", "Brochure", "Circulars", "Newsletters"].map((link) => (
-                <li key={link}>
-                  <a href="#" className="hover:text-accent transition-colors">{link}</a>
+              {[
+                { label: "Timetables", href: "/timetables" },
+                { label: "Forms", href: "/forms" },
+                { label: "Circulars", href: "/circulars" },
+                { label: "Publications", href: "/publications" },
+                { label: "Examined Courses", href: "/examined-courses" },
+              ].map((link) => (
+                <li key={link.label}>
+                  <a href={link.href} className="hover:text-accent transition-colors">{link.label}</a>
                 </li>
               ))}
             </ul>
