@@ -1,6 +1,7 @@
 import TopBar from "@/components/TopBar";
 import Header from "@/components/Header";
 import HeroCarousel from "@/components/HeroCarousel";
+import AnnouncementTicker from "@/components/AnnouncementTicker";
 import WelcomeSection from "@/components/WelcomeSection";
 import ExecutiveSecretarySection from "@/components/ExecutiveSecretarySection";
 import QuickLinksSection from "@/components/QuickLinksSection";
@@ -15,6 +16,7 @@ const Index = () => {
       <Header />
       <main className="flex-1">
         <HeroCarousel />
+        <AnnouncementTicker />
         <WelcomeSection />
         <ExecutiveSecretarySection />
         <QuickLinksSection />
