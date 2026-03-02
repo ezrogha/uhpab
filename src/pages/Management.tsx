@@ -82,7 +82,7 @@ const Management = () => {
             className="mt-10 mb-10 rounded-2xl overflow-hidden border-2 border-primary/20 bg-gradient-to-br from-primary/5 via-background to-accent/5 shadow-lg"
           >
             <div className="flex flex-col md:flex-row items-center gap-6 p-6 md:p-8">
-              <div className="w-36 h-36 md:w-44 md:h-44 rounded-2xl overflow-hidden shadow-md border-4 border-primary/20 shrink-0">
+              <div className="w-44 h-44 md:w-52 md:h-52 rounded-2xl overflow-hidden shadow-md border-4 border-primary/20 shrink-0">
                 <img src={boardMembers[0].image} alt={boardMembers[0].name} className="w-full h-full object-cover" />
               </div>
               <div className="text-center md:text-left">
@@ -100,7 +100,7 @@ const Management = () => {
             {boardMembers.slice(1).map((m) => (
               <motion.div key={m.name} variants={item} className="group rounded-xl border border-border bg-card p-5 shadow-sm hover:shadow-md hover:border-primary/30 transition-all duration-300">
                 <div className="flex items-center gap-4">
-                  <div className="w-20 h-20 rounded-xl overflow-hidden border-2 border-primary/10 shrink-0 group-hover:border-primary/30 transition-colors">
+                  <div className="w-24 h-24 rounded-xl overflow-hidden border-2 border-primary/10 shrink-0 group-hover:border-primary/30 transition-colors">
                     <img src={m.image} alt={m.name} className="w-full h-full object-cover" />
                   </div>
                   <div>
@@ -165,7 +165,7 @@ const Management = () => {
             className="mt-10 mb-10 rounded-2xl overflow-hidden border-2 border-primary/20 bg-gradient-to-br from-primary/5 via-background to-accent/5 shadow-lg"
           >
             <div className="flex flex-col md:flex-row items-center gap-6 p-6 md:p-8">
-              <div className="w-36 h-36 md:w-44 md:h-44 rounded-2xl overflow-hidden shadow-md border-4 border-primary/20 shrink-0">
+              <div className="w-44 h-44 md:w-52 md:h-52 rounded-2xl overflow-hidden shadow-md border-4 border-primary/20 shrink-0">
                 <img src={topManagement[0].image} alt={topManagement[0].name} className="w-full h-full object-cover" />
               </div>
               <div className="text-center md:text-left">
@@ -181,7 +181,7 @@ const Management = () => {
           <motion.div variants={container} initial="hidden" whileInView="show" viewport={{ once: true }} className="grid grid-cols-1 sm:grid-cols-3 gap-5 mb-14">
             {topManagement.slice(1).map((m) => (
               <motion.div key={m.name} variants={item} className="group rounded-xl border-2 border-primary/15 bg-primary/5 p-5 text-center hover:border-primary/30 hover:shadow-md transition-all">
-                <div className="w-24 h-24 rounded-xl overflow-hidden border-2 border-primary/10 mx-auto mb-3 group-hover:border-primary/30 transition-colors">
+                <div className="w-28 h-28 rounded-xl overflow-hidden border-2 border-primary/10 mx-auto mb-3 group-hover:border-primary/30 transition-colors">
                   <img src={m.image} alt={m.name} className="w-full h-full object-cover" />
                 </div>
                 <h3 className="font-heading font-bold text-foreground text-sm">{m.name}</h3>
