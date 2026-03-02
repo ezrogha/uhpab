@@ -132,6 +132,21 @@ const About = () => {
               <p className="text-muted-foreground italic text-base">"Health Professions that have scientific understanding and humanistic care."</p>
             </motion.div>
           </motion.div>
+
+          <motion.div
+            variants={fadeUp}
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: true }}
+            className="mt-10 max-w-4xl mx-auto"
+          >
+            <div className="rounded-2xl bg-card border border-border p-8 shadow-sm">
+              <h3 className="font-heading font-bold text-heading text-lg mb-3">Strategic Direction</h3>
+              <p className="text-muted-foreground leading-relaxed">
+                The Board's strategic direction for FY 2025/26 – 2029/30 focuses on consolidating the strengths of the Board, while taking into account the achievements of the merged Boards; addressing the challenges, identified weakness and likely risks, and leveraging the opportunities.
+              </p>
+            </div>
+          </motion.div>
         </div>
       </section>
 
