@@ -1,8 +1,10 @@
-import { useState } from "react";
+import { useState, useMemo } from "react";
 import PageLayout from "@/components/PageLayout";
-import { motion } from "framer-motion";
-import { Search, Building2 } from "lucide-react";
+import { motion, AnimatePresence } from "framer-motion";
+import { Search, Building2, MapPin, Hash, ChevronLeft, ChevronRight } from "lucide-react";
 import { Input } from "@/components/ui/input";
+import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
 
 const centres = [
   "ACCESS HEALTH TRAINING INSTITUTE NAKASEKE", "AGA KHAN UNIVERSITY SCHOOL OF NURSING AND MIDWIFERY",
@@ -118,44 +120,211 @@ const centres = [
   "ST. JOSEPH HEALTH AND MANAGEMENT INSTITUTE",
 ];
 
+const centresWithCodes = centres.map((name, i) => ({
+  code: `U${String(i + 1).padStart(3, "0")}`,
+  name,
+}));
+
+const ITEMS_PER_PAGE = 30;
+
 const AssessmentCentres = () => {
   const [search, setSearch] = useState("");
-  const filtered = centres.filter((c) => c.toLowerCase().includes(search.toLowerCase()));
+  const [currentPage, setCurrentPage] = useState(1);
+  const [selectedLetter, setSelectedLetter] = useState<string | null>(null);
+
+  const filtered = useMemo(() => {
+    return centresWithCodes.filter((c) => {
+      const matchesSearch =
+        c.name.toLowerCase().includes(search.toLowerCase()) ||
+        c.code.toLowerCase().includes(search.toLowerCase());
+      const matchesLetter = selectedLetter ? c.name.startsWith(selectedLetter) : true;
+      return matchesSearch && matchesLetter;
+    });
+  }, [search, selectedLetter]);
+
+  const totalPages = Math.ceil(filtered.length / ITEMS_PER_PAGE);
+  const paginated = filtered.slice((currentPage - 1) * ITEMS_PER_PAGE, currentPage * ITEMS_PER_PAGE);
+
+  const alphabet = "ABCDEFGHIJKLMNOPQRSTUVWXYZ".split("");
+  const availableLetters = useMemo(() => {
+    const letters = new Set(centresWithCodes.map((c) => c.name[0]));
+    return letters;
+  }, []);
+
+  const handleLetterClick = (letter: string) => {
+    setSelectedLetter(selectedLetter === letter ? null : letter);
+    setCurrentPage(1);
+  };
+
+  const handleSearchChange = (value: string) => {
+    setSearch(value);
+    setCurrentPage(1);
+    setSelectedLetter(null);
+  };
 
   return (
     <PageLayout title="Accredited Assessment Centres" subtitle={`${centres.length} accredited TVET provider institutions across Uganda`}>
       <section className="py-16 bg-background">
-        <div className="container max-w-5xl">
-          {/* Search */}
-          <div className="relative mb-8 max-w-md mx-auto">
-            <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
-            <Input
-              placeholder="Search centres..."
-              value={search}
-              onChange={(e) => setSearch(e.target.value)}
-              className="pl-10"
-            />
-          </div>
-
-          <p className="text-sm text-muted-foreground text-center mb-6">
-            Showing {filtered.length} of {centres.length} centres
-          </p>
-
+        <div className="container max-w-6xl">
+          {/* Stats bar */}
           <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            className="grid grid-cols-1 sm:grid-cols-2 gap-2"
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            className="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-10"
           >
-            {filtered.map((c, i) => (
-              <div key={i} className="flex items-center gap-3 rounded-lg border border-border bg-card px-4 py-3 text-sm">
-                <Building2 className="h-4 w-4 text-primary shrink-0" />
-                <span className="text-foreground">{c}</span>
+            {[
+              { label: "Total Centres", value: centres.length, icon: Building2 },
+              { label: "Centre Codes", value: "U001 – U190", icon: Hash },
+              { label: "Nationwide", value: "All Regions", icon: MapPin },
+            ].map((stat) => (
+              <div key={stat.label} className="flex items-center gap-4 rounded-xl border border-border bg-card p-5 shadow-sm">
+                <div className="flex h-12 w-12 items-center justify-center rounded-lg bg-primary/10">
+                  <stat.icon className="h-6 w-6 text-primary" />
+                </div>
+                <div>
+                  <p className="text-2xl font-bold text-foreground">{stat.value}</p>
+                  <p className="text-sm text-muted-foreground">{stat.label}</p>
+                </div>
               </div>
             ))}
           </motion.div>
 
+          {/* Search */}
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 0.1 }}
+            className="relative mb-6 max-w-lg mx-auto"
+          >
+            <Search className="absolute left-4 top-1/2 -translate-y-1/2 h-5 w-5 text-muted-foreground" />
+            <Input
+              placeholder="Search by centre name or code (e.g. U045)..."
+              value={search}
+              onChange={(e) => handleSearchChange(e.target.value)}
+              className="pl-12 h-12 text-base rounded-xl border-border"
+            />
+          </motion.div>
+
+          {/* Alphabet filter */}
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ delay: 0.2 }}
+            className="flex flex-wrap justify-center gap-1 mb-8"
+          >
+            {alphabet.map((letter) => {
+              const isAvailable = availableLetters.has(letter);
+              const isActive = selectedLetter === letter;
+              return (
+                <button
+                  key={letter}
+                  onClick={() => isAvailable && handleLetterClick(letter)}
+                  disabled={!isAvailable}
+                  className={`w-8 h-8 rounded-md text-xs font-semibold transition-all ${
+                    isActive
+                      ? "bg-primary text-primary-foreground shadow-md scale-110"
+                      : isAvailable
+                      ? "bg-muted text-foreground hover:bg-primary/10 hover:text-primary"
+                      : "bg-muted/40 text-muted-foreground/40 cursor-not-allowed"
+                  }`}
+                >
+                  {letter}
+                </button>
+              );
+            })}
+            {selectedLetter && (
+              <button
+                onClick={() => { setSelectedLetter(null); setCurrentPage(1); }}
+                className="ml-2 px-3 h-8 rounded-md text-xs font-medium bg-destructive/10 text-destructive hover:bg-destructive/20 transition-colors"
+              >
+                Clear
+              </button>
+            )}
+          </motion.div>
+
+          {/* Results count */}
+          <p className="text-sm text-muted-foreground text-center mb-6">
+            Showing {paginated.length} of {filtered.length} centres
+            {selectedLetter && <span> starting with "<strong>{selectedLetter}</strong>"</span>}
+            {search && <span> matching "<strong>{search}</strong>"</span>}
+          </p>
+
+          {/* Centre cards */}
+          <AnimatePresence mode="wait">
+            <motion.div
+              key={`${currentPage}-${selectedLetter}-${search}`}
+              initial={{ opacity: 0, y: 10 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -10 }}
+              transition={{ duration: 0.2 }}
+              className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3"
+            >
+              {paginated.map((c, i) => (
+                <motion.div
+                  key={c.code}
+                  initial={{ opacity: 0, y: 10 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ delay: i * 0.02 }}
+                  className="group flex items-start gap-3 rounded-xl border border-border bg-card p-4 shadow-sm hover:shadow-md hover:border-primary/30 transition-all duration-200"
+                >
+                  <Badge variant="outline" className="shrink-0 mt-0.5 font-mono text-xs bg-primary/5 text-primary border-primary/20">
+                    {c.code}
+                  </Badge>
+                  <div className="min-w-0">
+                    <p className="text-sm font-medium text-foreground leading-snug group-hover:text-primary transition-colors">
+                      {c.name}
+                    </p>
+                  </div>
+                </motion.div>
+              ))}
+            </motion.div>
+          </AnimatePresence>
+
           {filtered.length === 0 && (
-            <p className="text-center text-muted-foreground py-12">No centres found matching "{search}"</p>
+            <div className="text-center py-16">
+              <Building2 className="h-12 w-12 text-muted-foreground/30 mx-auto mb-4" />
+              <p className="text-muted-foreground text-lg">No centres found</p>
+              <p className="text-muted-foreground/60 text-sm mt-1">Try adjusting your search or filter</p>
+            </div>
+          )}
+
+          {/* Pagination */}
+          {totalPages > 1 && (
+            <div className="flex items-center justify-center gap-2 mt-10">
+              <Button
+                variant="outline"
+                size="sm"
+                onClick={() => setCurrentPage((p) => Math.max(1, p - 1))}
+                disabled={currentPage === 1}
+              >
+                <ChevronLeft className="h-4 w-4" />
+                Previous
+              </Button>
+              <div className="flex items-center gap-1">
+                {Array.from({ length: totalPages }, (_, i) => i + 1).map((page) => (
+                  <button
+                    key={page}
+                    onClick={() => setCurrentPage(page)}
+                    className={`h-8 w-8 rounded-md text-sm font-medium transition-all ${
+                      currentPage === page
+                        ? "bg-primary text-primary-foreground shadow-sm"
+                        : "text-muted-foreground hover:bg-muted hover:text-foreground"
+                    }`}
+                  >
+                    {page}
+                  </button>
+                ))}
+              </div>
+              <Button
+                variant="outline"
+                size="sm"
+                onClick={() => setCurrentPage((p) => Math.min(totalPages, p + 1))}
+                disabled={currentPage === totalPages}
+              >
+                Next
+                <ChevronRight className="h-4 w-4" />
+              </Button>
+            </div>
           )}
         </div>
       </section>
