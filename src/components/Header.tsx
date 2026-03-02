@@ -17,9 +17,9 @@ const navItems = [
   ]},
   { label: "ASSESSMENT CENTRES", href: "/assessment-centres" },
   { label: "PROGRAMS", href: "/programs" },
-  { label: "PUBLICATIONS", href: "/publications" },
+  { label: "GUIDELINES", href: "/guidelines" },
   { label: "OPPORTUNITIES", href: "/opportunities" },
-  { label: "REGISTRATION", href: "/registration" },
+  { label: "PUBLICATIONS", href: "/publications" },
   { label: "CONTACT US", href: "/contact" },
 ];
 
