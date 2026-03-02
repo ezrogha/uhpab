@@ -14,6 +14,7 @@ const navItems = [
   { label: "EXAMINATIONS", href: "/examinations", children: [
     { label: "Time Tables", href: "/timetables" },
     { label: "Results", href: "/results" },
+    { label: "Examined Courses", href: "/examined-courses" },
   ]},
   { label: "ASSESSMENT CENTRES", href: "/assessment-centres" },
   { label: "PROGRAMS", href: "/programs" },
