@@ -30,6 +30,7 @@ const navItems = [
 const Header = () => {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const [expandedMobile, setExpandedMobile] = useState<string | null>(null);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 10);
@@ -144,16 +145,53 @@ const Header = () => {
               className="lg:hidden overflow-hidden border-t border-primary-foreground/10"
             >
               {navItems.map((item, i) => (
-                <motion.a
+                <motion.div
                   key={item.label}
-                  href={item.href}
                   initial={{ x: -20, opacity: 0 }}
                   animate={{ x: 0, opacity: 1 }}
                   transition={{ delay: i * 0.04 }}
-                  className="block px-6 py-3 text-sm font-semibold border-b border-primary-foreground/5 hover:bg-primary-foreground/10 hover:pl-8 transition-all duration-200"
+                  className="border-b border-primary-foreground/5"
                 >
-                  {item.label}
-                </motion.a>
+                  {item.children ? (
+                    <>
+                      <button
+                        onClick={() => setExpandedMobile(expandedMobile === item.label ? null : item.label)}
+                        className="flex items-center justify-between w-full px-6 py-3 text-sm font-semibold hover:bg-primary-foreground/10 transition-all duration-200"
+                      >
+                        {item.label}
+                        <ChevronDown className={`h-4 w-4 transition-transform duration-200 ${expandedMobile === item.label ? "rotate-180" : ""}`} />
+                      </button>
+                      <AnimatePresence>
+                        {expandedMobile === item.label && (
+                          <motion.div
+                            initial={{ height: 0, opacity: 0 }}
+                            animate={{ height: "auto", opacity: 1 }}
+                            exit={{ height: 0, opacity: 0 }}
+                            transition={{ duration: 0.2 }}
+                            className="overflow-hidden bg-primary-foreground/5"
+                          >
+                            {item.children.map((child) => (
+                              <a
+                                key={child.label}
+                                href={child.href}
+                                className="block px-10 py-2.5 text-sm hover:bg-primary-foreground/10 hover:text-accent transition-colors duration-200"
+                              >
+                                {child.label}
+                              </a>
+                            ))}
+                          </motion.div>
+                        )}
+                      </AnimatePresence>
+                    </>
+                  ) : (
+                    <a
+                      href={item.href}
+                      className="block px-6 py-3 text-sm font-semibold hover:bg-primary-foreground/10 hover:pl-8 transition-all duration-200"
+                    >
+                      {item.label}
+                    </a>
+                  )}
+                </motion.div>
               ))}
             </motion.div>
           )}
