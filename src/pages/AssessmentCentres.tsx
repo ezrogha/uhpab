@@ -174,7 +174,7 @@ const AssessmentCentres = () => {
           >
             {[
               { label: "Total Centres", value: centres.length, icon: Building2 },
-              { label: "Centre Codes", value: "U001 – U190", icon: Hash },
+              { label: "Centre Codes", value: "U001 – U221", icon: Hash },
               { label: "Nationwide", value: "All Regions", icon: MapPin },
             ].map((stat) => (
               <div key={stat.label} className="flex items-center gap-4 rounded-xl border border-border bg-card p-5 shadow-sm">
