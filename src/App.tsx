@@ -13,6 +13,7 @@ import Guidelines from "./pages/Guidelines";
 import Examinations from "./pages/Examinations";
 import Timetables from "./pages/Timetables";
 import Results from "./pages/Results";
+import Forms from "./pages/Forms";
 import Opportunities from "./pages/Opportunities";
 import Publications from "./pages/Publications";
 import ExaminedCourses from "./pages/ExaminedCourses";
@@ -38,6 +39,7 @@ const App = () => (
           <Route path="/examinations" element={<Examinations />} />
           <Route path="/timetables" element={<Timetables />} />
           <Route path="/results" element={<Results />} />
+          <Route path="/forms" element={<Forms />} />
           <Route path="/opportunities" element={<Opportunities />} />
           <Route path="/publications" element={<Publications />} />
           <Route path="/examined-courses" element={<ExaminedCourses />} />
