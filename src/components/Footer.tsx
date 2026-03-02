@@ -32,7 +32,7 @@ const Footer = () => {
             <ul className="space-y-3 text-sm">
               <li className="flex items-start gap-2">
                 <MapPin className="h-4 w-4 mt-0.5 text-accent shrink-0" />
-                <span>Plot 920, Kisosonkole Road,<br />Kyambogo, Nakawa division,<br />Kampala – Uganda</span>
+                <span>Plot 920, Kisosonkole Road,<br />Kyambogo, Nakawa division,<br />Kampala, Uganda</span>
               </li>
             </ul>
             <p className="text-xs text-footer-foreground/60 mt-3">For Allied Health Professionals</p>

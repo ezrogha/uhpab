@@ -73,7 +73,7 @@ const WelcomeSection = () => {
             15th March, 2025.
           </p>
           <p className="mt-4 text-base md:text-lg text-muted-foreground leading-relaxed">
-            UHPAB is mandated to assess and certify health professionals under TVET in Uganda — covering
+            UHPAB is mandated to assess and certify health professionals under TVET in Uganda, covering
             all trainees undertaking Allied Health, Nursing and Midwifery programs at Diploma and Certificate level.
           </p>
           <a href="/about" className="inline-flex items-center gap-2 mt-6 text-sm font-semibold text-primary hover:text-accent transition-colors">

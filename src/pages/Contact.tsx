@@ -25,7 +25,7 @@ const Contact = () => {
               <ul className="space-y-4 mt-4">
                 <li className="flex items-start gap-3">
                   <MapPin className="h-4 w-4 mt-0.5 text-primary shrink-0" />
-                  <span className="text-muted-foreground text-sm">Plot 157 Ssebowa Road, Kiwatule, Nakawa division, Kampala – Uganda</span>
+                  <span className="text-muted-foreground text-sm">Plot 157 Ssebowa Road, Kiwatule, Nakawa division, Kampala, Uganda</span>
                 </li>
                 <li className="flex items-start gap-3">
                   <Mail className="h-4 w-4 mt-0.5 text-primary shrink-0" />
@@ -60,7 +60,7 @@ const Contact = () => {
               <ul className="space-y-4 mt-4">
                 <li className="flex items-start gap-3">
                   <MapPin className="h-4 w-4 mt-0.5 text-accent shrink-0" />
-                  <span className="text-muted-foreground text-sm">Plot 920, Kisosonkole Road, Kyambogo, Nakawa division, Kampala – Uganda</span>
+                  <span className="text-muted-foreground text-sm">Plot 920, Kisosonkole Road, Kyambogo, Nakawa division, Kampala, Uganda</span>
                 </li>
               </ul>
             </motion.div>
