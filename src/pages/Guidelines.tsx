@@ -133,6 +133,8 @@ const Guidelines = () => {
               <h3 className="font-heading font-bold text-foreground mb-1">Important Information</h3>
               <p className="text-sm text-muted-foreground leading-relaxed">
                 All payments should be made to the <strong className="text-foreground">UHPAB Stanbic Bank Account</strong>. 
+                For bank account details, please refer to{" "}
+                <a href="https://uhpab.go.ug/wp-content/uploads/2025/07/CIRCULAR-3-FOR-BANK-ACCOUNT-DETAILS.pdf" target="_blank" rel="noopener noreferrer" className="text-primary font-semibold underline hover:text-primary/80 transition-colors">Circular 3: Bank Account Details</a>. 
                 Original payment receipts must be submitted along with your application. Processing times may vary. 
                 Please ensure all documents are complete before submission to avoid delays.
               </p>

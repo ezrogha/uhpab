@@ -20,7 +20,10 @@ const navItems = [
   { label: "PROGRAMS", href: "/programs" },
   { label: "GUIDELINES", href: "/guidelines" },
   { label: "OPPORTUNITIES", href: "/opportunities" },
-  { label: "PUBLICATIONS", href: "/publications" },
+  { label: "PUBLICATIONS", href: "/publications", children: [
+    { label: "Publications", href: "/publications" },
+    { label: "Circulars", href: "/circulars" },
+  ]},
   { label: "CONTACT US", href: "/contact" },
 ];
 
