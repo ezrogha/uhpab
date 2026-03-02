@@ -52,7 +52,7 @@ const NewsSection = () => {
               <div className="h-2 bg-primary" />
               <div className="p-6">
                 <div className="flex items-center justify-between mb-3">
-                  <Badge variant={news.type === "Circular" ? "default" : news.type === "Update" ? "secondary" : "outline"}>
+                  <Badge className="bg-primary/10 text-primary border-primary/20 hover:bg-primary/20">
                     {news.type}
                   </Badge>
                   <span className="inline-flex items-center gap-1 text-xs text-muted-foreground">
