@@ -7,23 +7,29 @@ const COAT_OF_ARMS = "https://res.cloudinary.com/dtk0zusjw/image/upload/v1772468
 
 const navItems = [
   { label: "HOME", href: "/" },
-  { label: "ABOUT US", href: "/about", children: [
-    { label: "Who We Are", href: "/about" },
-    { label: "Management", href: "/management" },
-  ]},
-  { label: "EXAMINATIONS", href: "/examinations", children: [
-    { label: "Time Tables", href: "/timetables" },
-    { label: "Examined Courses", href: "/examined-courses" },
-    { label: "Forms", href: "/forms" },
-  ]},
+  {
+    label: "ABOUT US", href: "/about", children: [
+      { label: "Who We Are", href: "/about" },
+      { label: "Management", href: "/management" },
+    ]
+  },
+  {
+    label: "ASSESSMENTS", href: "/assessments", children: [
+      { label: "Time Tables", href: "/timetables" },
+      { label: "Examined Courses", href: "/examined-courses" },
+      { label: "Forms", href: "/forms" },
+    ]
+  },
   { label: "ASSESSMENT CENTRES", href: "/assessment-centres" },
   { label: "PROGRAMS", href: "/programs" },
   { label: "GUIDELINES", href: "/guidelines" },
   { label: "OPPORTUNITIES", href: "/opportunities" },
-  { label: "PUBLICATIONS", href: "/publications", children: [
-    { label: "Publications", href: "/publications" },
-    { label: "Circulars", href: "/circulars" },
-  ]},
+  {
+    label: "PUBLICATIONS", href: "/publications", children: [
+      { label: "Publications", href: "/publications" },
+      { label: "Circulars", href: "/circulars" },
+    ]
+  },
   { label: "CONTACT US", href: "/contact" },
 ];
 
@@ -45,7 +51,7 @@ const Header = () => {
         {/* Decorative elements */}
         <div className="absolute top-0 right-0 w-1/3 h-full bg-gradient-to-l from-primary/5 to-transparent pointer-events-none" />
         <div className="absolute bottom-0 left-0 w-full h-[2px] bg-gradient-to-r from-primary via-accent to-primary" />
-        
+
         <div className="container relative flex items-center justify-between py-3">
           <a href="/" className="flex items-center gap-4 group">
             <div className="relative">
@@ -69,10 +75,10 @@ const Header = () => {
             {/* Quick action pills - desktop */}
             <div className="hidden xl:flex items-center gap-2">
               <a
-                href="/examinations"
+                href="#"
                 className="px-3 py-1.5 text-xs font-bold uppercase tracking-wider rounded-full bg-primary/10 text-primary hover:bg-primary hover:text-primary-foreground transition-colors duration-200"
               >
-                Examinations
+                Online Candidate Registration
               </a>
               <a
                 href="/assessment-centres"

@@ -26,7 +26,7 @@ const newsItems: { title: string; date: string; type: NewsType; excerpt: string 
     title: "UHPAB June 2025 Semester Assessment Timetable",
     date: "10 Jun 2025",
     type: "Announcement",
-    excerpt: "View the complete timetable for June 2025 semester examinations.",
+    excerpt: "View the complete timetable for June 2025 semester assessments.",
   },
 ];
 

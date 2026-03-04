@@ -6,8 +6,8 @@ const Footer = () => {
       {/* Main Footer */}
       <div className="bg-footer text-footer-foreground py-12">
         <div className="container grid grid-cols-1 md:grid-cols-4 gap-10">
-          <div>
-            <h3 className="font-heading font-bold text-lg text-primary-foreground mb-4">Head Office</h3>
+          <div className="md:col-span-2">
+            <h3 className="font-heading font-bold text-lg text-primary-foreground mb-4">Secretariat Office</h3>
             <ul className="space-y-3 text-sm">
               <li className="flex items-start gap-2">
                 <Mail className="h-4 w-4 mt-0.5 text-accent shrink-0" />
@@ -24,18 +24,11 @@ const Footer = () => {
                 <MapPin className="h-4 w-4 mt-0.5 text-accent shrink-0" />
                 <span>Plot 157 Ssebowa Road, Kiwatule,<br />Nakawa division,<br />P.O. Box 236 Ntinda, Kampala (Uganda).</span>
               </li>
-            </ul>
-          </div>
-
-          <div>
-            <h3 className="font-heading font-bold text-lg text-primary-foreground mb-4">Branch Office</h3>
-            <ul className="space-y-3 text-sm">
               <li className="flex items-start gap-2">
                 <MapPin className="h-4 w-4 mt-0.5 text-accent shrink-0" />
                 <span>Plot 920, Kisosonkole Road,<br />Kyambogo, Nakawa division,<br />Kampala, Uganda</span>
               </li>
             </ul>
-            <p className="text-xs text-footer-foreground/60 mt-3">For Allied Health Professionals</p>
           </div>
 
           <div>
@@ -46,7 +39,7 @@ const Footer = () => {
                 { label: "Programs & Fees", href: "/programs" },
                 { label: "Assessment Centres", href: "/assessment-centres" },
                 { label: "Management", href: "/management" },
-                { label: "Examinations", href: "/examinations" },
+                { label: "Assessments", href: "/assessments" },
                 { label: "Guidelines", href: "/guidelines" },
                 { label: "Opportunities", href: "/opportunities" },
                 { label: "Contact Us", href: "/contact" },

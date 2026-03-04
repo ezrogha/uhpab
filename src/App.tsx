@@ -10,7 +10,7 @@ import Programs from "./pages/Programs";
 import AssessmentCentres from "./pages/AssessmentCentres";
 import Contact from "./pages/Contact";
 import Guidelines from "./pages/Guidelines";
-import Examinations from "./pages/Examinations";
+import Assessments from "./pages/Assessments";
 import Timetables from "./pages/Timetables";
 import Results from "./pages/Results";
 import Forms from "./pages/Forms";
@@ -32,12 +32,12 @@ const App = () => (
           <Route path="/" element={<Index />} />
           <Route path="/about" element={<About />} />
           <Route path="/management" element={<Management />} />
-          
+
           <Route path="/programs" element={<Programs />} />
           <Route path="/assessment-centres" element={<AssessmentCentres />} />
           <Route path="/contact" element={<Contact />} />
           <Route path="/guidelines" element={<Guidelines />} />
-          <Route path="/examinations" element={<Examinations />} />
+          <Route path="/assessments" element={<Assessments />} />
           <Route path="/timetables" element={<Timetables />} />
           <Route path="/results" element={<Results />} />
           <Route path="/forms" element={<Forms />} />

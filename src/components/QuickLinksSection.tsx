@@ -21,22 +21,22 @@ const services = [
   },
   {
     icon: UserPlus,
-    label: "Student Registration",
-    description: "Register for upcoming UHPAB professional examinations",
+    label: "Candidate Registration",
+    description: "Register for upcoming UHPAB professional assessments",
   },
 ];
 
 const quickLinks = [
   {
     icon: ClipboardList,
-    label: "Examination Time Tables",
-    description: "View schedules for upcoming examinations",
+    label: "Assessment Time Tables",
+    description: "View schedules for upcoming assessments",
     href: "/timetables",
   },
   {
     icon: FileText,
     label: "Registration Form",
-    description: "Download and fill examination registration forms",
+    description: "Download and fill assessment registration forms",
     href: "/registration",
   },
   {

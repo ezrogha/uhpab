@@ -5,7 +5,7 @@ import { motion, AnimatePresence } from "framer-motion";
 const slides = [
   {
     image: "https://res.cloudinary.com/dtk0zusjw/image/upload/f_webp/v1772466246/uhpab/DSC_5916_ndai1v.jpg",
-    caption: "TVET Trainees During UHPAB Examinations",
+    caption: "TVET Trainees During UHPAB Assessments",
     headline: "Shaping Uganda's Health Workforce",
     subtitle: "Competency-based assessment & certification for health professionals",
   },
@@ -13,17 +13,17 @@ const slides = [
     image: "https://res.cloudinary.com/dtk0zusjw/image/upload/f_webp/v1772466212/uhpab/UHPAB_STAFF_AT_THE_EXHIBITION_STALL_wnntqn.jpg",
     caption: "UHPAB Staff at the Exhibition Stall",
     headline: "Excellence in Assessment",
-    subtitle: "Transparent, credible and quality-assured examinations nationwide",
+    subtitle: "Transparent, credible and quality-assured assessments nationwide",
   },
   {
     image: "https://res.cloudinary.com/dtk0zusjw/image/upload/f_webp/v1772466207/uhpab/CANDIDATE_CARRYING_OUT_NURSING_PROCEDURE_DURING_PRACTICAL_EXAMINATIONS_eesybv.jpg",
-    caption: "Candidate Carrying Out Nursing Procedure During Practical Examinations",
+    caption: "Candidate Carrying Out Nursing Procedure During Practical Assessments",
     headline: "Practical Skills, Real Impact",
     subtitle: "Ensuring competency through hands-on practical assessments",
   },
   {
     image: "https://res.cloudinary.com/dtk0zusjw/image/upload/f_webp/v1772466202/uhpab/HON._MINISTER_OF_STATE_FOR_PRIMARY_EDUCATION_AFTER_INSPECTION_OF_UHPAB_JUNE_2025_EXAMINATIONS_AT_NSAMBYA_SCHOOL_OF_NURSING_AND_MIDWIFERY_lhmhvy.jpg",
-    caption: "Hon. Minister Inspects UHPAB Examinations at Nsambya School of Nursing",
+    caption: "Hon. Minister Inspects UHPAB Assessments at Nsambya School of Nursing",
     headline: "Government-Backed Standards",
     subtitle: "Established under the TVET Act, 2025 for a stronger health system",
   },
@@ -100,10 +100,10 @@ const HeroCarousel = () => {
                   Learn More <ArrowRight className="h-4 w-4" />
                 </a>
                 <a
-                  href="/examinations"
+                  href="/assessments"
                   className="inline-flex items-center gap-2 px-6 py-3 bg-primary-foreground/15 text-primary-foreground font-semibold rounded-lg backdrop-blur-sm border border-primary-foreground/20 hover:bg-primary-foreground/25 transition-all duration-300"
                 >
-                  View Examinations
+                  View Assessments
                 </a>
               </div>
             </motion.div>
