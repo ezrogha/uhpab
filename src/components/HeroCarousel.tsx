@@ -4,6 +4,18 @@ import { motion, AnimatePresence } from "framer-motion";
 
 const slides = [
   {
+    image: "https://res.cloudinary.com/dtk0zusjw/image/upload/f_webp/v1773132607/uhpab/WhatsApp_Image_2026-03-06_at_14.44.21_cssgxk.jpg",
+    caption: "The First Lady and Minister of Education and Sports, Hon. Janet K. Museveni has officially released the UHPAB December 2025 Assessment Results at State House-Nakasero",
+    headline: "Official Release of Results",
+    subtitle: "The First Lady and Minister of Education and Sports officially releases the UHPAB December 2025 Assessment Results",
+  },
+  {
+    image: "https://res.cloudinary.com/dtk0zusjw/image/upload/f_webp/v1773132048/uhpab/PHOTO-2026-03-06-13-51-00_ypdh8k.jpg",
+    caption: "From the left: Commissioner HET, Chairperson TVET Council, Executive secretary UHPAB, Board Chairperson UHPAB, The First Lady and Minister of Education and Sports, Hon. Janet K. Museveni, The State Minister for Primary Education, Hon. Joyce Moriku Kaducu, The Minister of State for sports, Hon. Peter Ogwang and members of UHPAB Board officiating the release December 2025 Assessment Results at State House-Nakasero",
+    headline: "December 2025 Assessment Results",
+    subtitle: "Official release at State House-Nakasero, officiated by The First Lady and Minister of Education and Sports",
+  },
+  {
     image: "https://res.cloudinary.com/dtk0zusjw/image/upload/f_webp/v1772466246/uhpab/DSC_5916_ndai1v.jpg",
     caption: "TVET Trainees During UHPAB Assessments",
     headline: "Shaping Uganda's Health Workforce",
