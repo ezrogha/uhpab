@@ -56,11 +56,12 @@ const Header = () => {
           <a href="/" className="flex items-center gap-4 group">
             <div className="relative">
               <div className="absolute inset-0 bg-primary/10 rounded-full blur-lg scale-125 group-hover:bg-primary/20 transition-colors duration-500" />
-              <img
+              {/* <img
                 src={COAT_OF_ARMS}
                 alt="Uganda Coat of Arms"
                 className="hidden md:block h-16 w-auto object-contain opacity-80 hover:opacity-100 transition-opacity duration-300"
-              />
+              /> */}
+              <img src={LOGO_URL} alt="UHPAB Logo" className="relative h-16 w-auto object-contain group-hover:scale-105 transition-transform duration-300" />
             </div>
             <div className="hidden sm:block">
               <h1 className="text-lg font-heading font-bold text-foreground leading-tight tracking-tight">
@@ -91,7 +92,12 @@ const Header = () => {
                 Assessment Centres
               </a>
             </div>
-            <img src={LOGO_URL} alt="UHPAB Logo" className="relative h-16 w-auto object-contain group-hover:scale-105 transition-transform duration-300" />
+            {/* <img src={LOGO_URL} alt="UHPAB Logo" className="relative h-16 w-auto object-contain group-hover:scale-105 transition-transform duration-300" /> */}
+            <img
+                src={COAT_OF_ARMS}
+                alt="Uganda Coat of Arms"
+                className="hidden md:block h-16 w-auto object-contain opacity-80 hover:opacity-100 transition-opacity duration-300"
+              />
           </div>
         </div>
       </div>
